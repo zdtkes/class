@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>廣達護河行動 × 國際教育｜一節課互動課堂與作品收集平台</title>
+<style>
+  :root {
+    --bg: #f1f8fb;
+    --surface: #ffffff;
+    --surface-2: #e8f4f8;
+    --ink: #0f172a;
+    --muted: #475569;
+    --primary: #0e7490;
+    --primary-dark: #155e75;
+    --accent: #059669;
+    --warn: #d97706;
+    --danger: #dc2626;
+    --border: #cfe3ec;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(14, 116, 144, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+  button, input, select, textarea { font-family: inherit; font-size: 1rem; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #0c4a6e 0%, #0e7490 65%, #0d9488 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(12, 74, 110, 0.25);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: rgba(255,255,255,0.18); display: grid; place-items: center; font-size: 1.4rem;
+  }
+  .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+  .brand p { margin: 0; font-size: 0.78rem; opacity: 0.88; }
+  .nav-tabs {
+    display: flex; gap: 6px; background: rgba(255,255,255,0.14); padding: 4px; border-radius: 12px;
+  }
+  .nav-tab {
+    border: 0; background: transparent; color: #e0f2fe; padding: 8px 14px; border-radius: 9px;
+    font-weight: 700; cursor: pointer; font-size: 0.94rem; display: flex; align-items: center; gap: 6px;
+    transition: all 0.16s;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,0.16); }
+  .nav-tab.active { background: #fff; color: #0c4a6e; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  .badge-count {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 22px; height: 20px; padding: 0 6px; border-radius: 999px;
+    background: #f59e0b; color: #fff; font-size: 0.75rem; font-weight: 800;
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 1.25rem; color: #0c4a6e; }
+  .card h3 { margin: 14px 0 8px; font-size: 1.04rem; color: #0f172a; }
+  .sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
+
+  .mission-banner {
+    display: flex; align-items: center; gap: 12px;
+    background: linear-gradient(90deg, #e0f2fe 0%, #ecfdf5 100%);
+    border-left: 5px solid var(--primary);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+  }
+  .mission-banner .m-num {
+    min-width: 38px; height: 38px; border-radius: 10px; background: var(--primary);
+    color: #fff; font-weight: 900; font-size: 1.1rem; display: grid; place-items: center;
+  }
+  .mission-banner strong { color: #0c4a6e; font-size: 1.02rem; }
+  .mission-banner div.m-desc { font-size: 0.88rem; color: #334155; }
+
+  .btn {
+    border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.08s, filter 0.15s; font-size: 0.94rem;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-warn { background: var(--warn); color: #fff; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
+  .btn-outline:hover { background: var(--surface-2); }
+  .btn-sm { padding: 6px 11px; font-size: 0.84rem; border-radius: 8px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  label.field { display: flex; flex-direction: column; gap: 5px; font-weight: 700; font-size: 0.9rem; color: #1e293b; }
+  input[type="text"], input[type="number"], input[type="url"], select, textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: #f8fcfe; color: var(--ink); outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #fff; }
+  textarea { min-height: 70px; resize: vertical; }
+
+  /* Step bar (3 clear missions) */
+  .step-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 680px) { .step-bar { grid-template-columns: 1fr; } }
+  .step-pill {
+    border: 2px solid var(--border); background: #fff; border-radius: 14px;
+    padding: 12px 14px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px;
+    transition: all 0.16s;
+  }
+  .step-pill .sp-num {
+    width: 32px; height: 32px; border-radius: 999px; background: #e2e8f0; color: #475569;
+    font-weight: 900; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .step-pill .sp-title { font-weight: 800; color: #0f172a; font-size: 0.95rem; }
+  .step-pill .sp-sub { font-size: 0.78rem; color: var(--muted); }
+  .step-pill.active { border-color: var(--primary); background: #e0f2fe; box-shadow: 0 4px 12px rgba(14,116,144,0.12); }
+  .step-pill.active .sp-num { background: var(--primary); color: #fff; }
+  .step-pill.done { border-color: #6ee7b7; background: #ecfdf5; }
+  .step-pill.done .sp-num { background: var(--accent); color: #fff; }
+
+  /* Selectable Choice Cards */
+  .choice-card {
+    border: 2px solid var(--border); border-radius: 14px; padding: 13px 14px;
+    background: #f8fcfe; cursor: pointer; transition: all 0.14s; text-align: left;
+  }
+  .choice-card:hover { border-color: #38bdf8; background: #f0f9ff; }
+  .choice-card.selected {
+    border-color: var(--primary); background: #e0f2fe;
+    box-shadow: 0 0 0 3px rgba(14,116,144,0.16);
+  }
+  .choice-card .c-top { font-size: 1.35rem; display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .choice-card .c-title { font-weight: 800; color: #0c4a6e; font-size: 0.98rem; margin-bottom: 3px; }
+  .choice-card .c-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
+  .choice-check {
+    display: inline-flex; width: 22px; height: 22px; border-radius: 999px;
+    border: 2px solid #cbd5e1; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 900; color: transparent;
+  }
+  .choice-card.selected .choice-check { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* Sentence Frame (fill-in-the-blank) */
+  .sentence-box {
+    background: #fffbeb; border: 2px solid #fcd34d; border-radius: 14px;
+    padding: 16px 18px; font-size: 1.05rem; font-weight: 700; color: #78350f;
+    line-height: 2.1;
+  }
+  .sentence-box select {
+    display: inline-block; width: auto; min-width: 150px; padding: 4px 10px;
+    margin: 0 4px; border-radius: 8px; border: 2px solid #f59e0b; background: #fff;
+    color: #0f172a; font-weight: 800;
+  }
+  .sentence-box .pill-echo {
+    display: inline-block; padding: 2px 10px; border-radius: 8px;
+    background: #dbeafe; color: #1e40af; margin: 0 3px; font-weight: 800;
+  }
+
+  /* Quick Option Chips (for 1-click recipe) */
+  .recipe-group { margin-bottom: 14px; }
+  .recipe-label { font-weight: 800; color: #0c4a6e; margin-bottom: 7px; font-size: 0.96rem; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt-chip {
+    border: 1.5px solid var(--border); background: #fff; color: #1e293b;
+    padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .opt-chip:hover { border-color: #38bdf8; background: #f0f9ff; }
+  .opt-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Scratch blocks */
+  .scratch-wrap {
+    background: #f1f5f9; border: 2px dashed #94a3b8; border-radius: 16px;
+    padding: 16px; display: flex; flex-direction: column; gap: 8px; font-weight: 700;
+  }
+  .sblock {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 8px 12px; border-radius: 8px; color: #fff; font-size: 0.93rem;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.16); width: fit-content; max-width: 100%;
+  }
+  .sblock.event { background: #eab308; color: #1e293b; }
+  .sblock.control { background: #f59e0b; color: #1e293b; }
+  .sblock.motion { background: #2563eb; }
+  .sblock.sensing { background: #0284c7; }
+  .sblock.var { background: #ea580c; }
+  .sblock-indent { margin-left: 24px; display: flex; flex-direction: column; gap: 6px; }
+  .sblock select {
+    width: auto; min-width: 120px; padding: 4px 8px; border-radius: 6px;
+    font-size: 0.9rem; font-weight: 800; color: #0f172a; background: #fff; border: 2px solid rgba(0,0,0,0.15);
+  }
+  .sblock select.correct { border-color: #16a34a; background: #dcfce7; }
+  .sblock select.wrong { border-color: #dc2626; background: #fee2e2; }
+  .hint-box {
+    display: none; background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e3a8a;
+    border-radius: 10px; padding: 10px 14px; font-size: 0.88rem; margin-top: 8px;
+  }
+  .hint-box.show { display: block; }
+
+  /* Simulator */
+  .sim-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 820px) { .sim-layout { grid-template-columns: 1fr; } }
+  #simCanvas {
+    width: 100%; max-width: 520px; height: auto; border-radius: 16px;
+    border: 3px solid #0e7490; background: linear-gradient(180deg,#bae6fd 0%,#38bdf8 30%,#0284c7 70%,#0369a1 100%);
+    display: block; touch-action: none;
+  }
+  .sim-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .stat-mini { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 8px; text-align: center; }
+  .stat-mini .val { font-size: 1.3rem; font-weight: 900; color: #0c4a6e; }
+  .stat-mini .lbl { font-size: 0.76rem; color: var(--muted); }
+  .slider-row { margin-bottom: 10px; }
+  .slider-row label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.88rem; margin-bottom: 3px; }
+  input[type="range"] { width: 100%; accent-color: var(--primary); }
+  .check-list label {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px;
+    background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 6px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  }
+
+  /* Slides */
+  .slide-toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px;
+    margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .timer-box {
+    display: flex; align-items: center; gap: 8px; background: #f0f9ff; border: 1px solid #bae6fd;
+    padding: 5px 12px; border-radius: 10px; font-weight: 800; color: #0369a1;
+  }
+  .slide-stage {
+    position: relative; background: #fff; border: 2px solid #bae6fd; border-radius: 22px;
+    min-height: 490px; padding: 36px 40px 68px; box-shadow: 0 16px 40px rgba(12,74,110,0.12);
+    display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+  }
+  .slide-stage::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 8px;
+    background: linear-gradient(90deg, #0ea5e9, #10b981, #f59e0b);
+  }
+  .slide-meta {
+    display: inline-flex; padding: 5px 14px; border-radius: 999px; background: #e0f2fe;
+    color: #0369a1; font-weight: 800; font-size: 0.88rem; margin-bottom: 12px; width: fit-content;
+  }
+  .slide-title { margin: 0 0 14px; font-size: clamp(1.6rem, 3vw, 2.25rem); color: #0c4a6e; line-height: 1.25; }
+  .slide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
+  .slide-tile { background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 16px; padding: 15px; }
+  .slide-tile.green { background: #ecfdf5; border-color: #a7f3d0; }
+  .slide-tile.amber { background: #fffbeb; border-color: #fde68a; }
+  .slide-tile h4 { margin: 0 0 5px; font-size: 1.05rem; color: #0c4a6e; }
+  .slide-tile.green h4 { color: #065f46; }
+  .slide-tile.amber h4 { color: #92400e; }
+  .slide-tile p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .slide-footer {
+    position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center;
+    justify-content: space-between; padding: 12px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+  }
+  .slide-dots { display: flex; gap: 6px; }
+  .slide-dot { width: 10px; height: 10px; border-radius: 999px; background: #cbd5e1; border: 0; cursor: pointer; padding: 0; }
+  .slide-dot.active { width: 26px; background: var(--primary); }
+
+  /* Badge */
+  .badge-preview {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0e7490 55%, #059669 100%);
+    color: #fff; border-radius: 18px; padding: 20px; position: relative; overflow: hidden;
+  }
+  .badge-preview::after { content: "🌍💧"; position: absolute; right: 16px; top: 12px; font-size: 1.9rem; }
+  .badge-preview .b-tag {
+    display: inline-block; background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 6px;
+  }
+  .badge-preview h3 { color: #fff; margin: 4px 0; font-size: 1.28rem; }
+  .badge-preview .b-en { font-style: italic; opacity: 0.92; font-size: 0.92rem; margin-top: 6px; }
+
+  /* Teacher Dashboard */
+  .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+  .kpi-card .k-num { font-size: 1.85rem; font-weight: 900; color: #0c4a6e; line-height: 1.1; }
+  .kpi-card .k-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+  .wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .work-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px;
+    display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 12px rgba(14,116,144,0.06);
+    cursor: pointer; transition: transform 0.14s, border-color 0.14s;
+  }
+  .work-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .work-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .work-name { font-weight: 900; font-size: 1.04rem; color: #0c4a6e; }
+  .work-meta { font-size: 0.8rem; color: var(--muted); }
+  .chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: #e0f2fe; color: #0369a1; }
+  .chip.green { background: #dcfce7; color: #166534; }
+  .chip.amber { background: #fef3c7; color: #92400e; }
+  .work-quote { background: #f8fafc; border-left: 3px solid var(--accent); padding: 7px 10px; border-radius: 6px; font-size: 0.87rem; color: #334155; }
+  .bar-row { display: grid; grid-template-columns: 165px 1fr 48px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 0.87rem; }
+  .bar-track { height: 15px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg,#0ea5e9,#059669); border-radius: 999px; }
+  .drop-zone {
+    border: 2px dashed #38bdf8; background: #f0f9ff; border-radius: 14px; padding: 18px;
+    text-align: center; color: #0369a1; cursor: pointer;
+  }
+  .drop-zone.dragover { background: #bae6fd; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(90px);
+    background: #0f172a; color: #fff; padding: 11px 20px; border-radius: 999px;
+    font-weight: 700; font-size: 0.92rem; z-index: 200; transition: transform 0.25s ease; pointer-events: none;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 150;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal { background: #fff; border-radius: 18px; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 22px 24px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+  .code-box {
+    background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.78rem;
+    overflow-x: auto; white-space: pre-wrap; word-break: break-all; max-height: 220px;
+  }
+  .status-dot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: 6px; background: #94a3b8; }
+  .status-dot.online { background: #10b981; }
+
+  /* World Solutions Hover-Reveal Animated Cards */
+  .world-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+  }
+  @media (max-width: 820px) { .world-grid { grid-template-columns: 1fr; } }
+  .world-card {
+    background: #fff; border: 2px solid var(--border); border-radius: 20px;
+    overflow: hidden; box-shadow: var(--shadow); cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .world-card:hover, .world-card.revealed {
+    transform: translateY(-4px); border-color: var(--accent);
+    box-shadow: 0 14px 32px rgba(5, 150, 105, 0.16);
+  }
+  .scene-box {
+    position: relative; aspect-ratio: 16 / 9; background: #e2e8f0; overflow: hidden;
+  }
+  .scene-box svg { width: 100%; height: 100%; display: block; }
+  .scene-before, .scene-after {
+    position: absolute; inset: 0; transition: opacity 0.45s ease, transform 0.55s ease;
+  }
+  .scene-before { opacity: 1; transform: scale(1); }
+  .scene-after { opacity: 0; transform: scale(1.03); pointer-events: none; }
+  .world-card:hover .scene-before, .world-card.revealed .scene-before {
+    opacity: 0; transform: scale(0.98);
+  }
+  .world-card:hover .scene-after, .world-card.revealed .scene-after {
+    opacity: 1; transform: scale(1);
+  }
+  .scene-badge {
+    position: absolute; left: 12px; top: 12px; z-index: 4;
+    padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+    color: #fff; background: #dc2626; box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+    transition: background 0.35s ease;
+  }
+  .scene-badge.sol { background: #059669; }
+  .scene-hint {
+    position: absolute; right: 12px; bottom: 10px; z-index: 4;
+    padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+    color: #fff; background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+    transition: opacity 0.3s ease;
+  }
+  .world-card:hover .scene-hint, .world-card.revealed .scene-hint { opacity: 0; }
+  .world-info { padding: 14px 18px 16px; }
+  .world-info h3 { margin: 0 0 6px; font-size: 1.12rem; color: #0c4a6e; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .world-status-text {
+    min-height: 44px; font-size: 0.93rem; font-weight: 700; padding: 8px 12px;
+    border-radius: 10px; background: #fef2f2; color: #991b1b; border-left: 4px solid #dc2626;
+    transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  }
+  .world-status-text .txt-after { display: none; }
+  .world-card:hover .world-status-text, .world-card.revealed .world-status-text {
+    background: #ecfdf5; color: #065f46; border-left-color: #059669;
+  }
+  .world-card:hover .world-status-text .txt-before, .world-card.revealed .world-status-text .txt-before { display: none; }
+  .world-card:hover .world-status-text .txt-after, .world-card.revealed .world-status-text .txt-after { display: inline; }
+
+  @keyframes floatWave { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes driftRight { 0% { transform: translateX(-8px); } 50% { transform: translateX(10px); } 100% { transform: translateX(-8px); } }
+  @keyframes swimFish { 0%,100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
+  @keyframes swayGrass { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+  @keyframes pulseWarn { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+  .anim-float { animation: floatWave 2.4s ease-in-out infinite; }
+  .anim-drift { animation: driftRight 3.2s ease-in-out infinite; }
+  .anim-swim { animation: swimFish 3s ease-in-out infinite; }
+  .anim-sway { transform-origin: bottom center; transform-box: fill-box; animation: swayGrass 2.6s ease-in-out infinite; }
+  .anim-pulse { animation: pulseWarn 1.5s ease-in-out infinite; }
+
+  @media print { .topbar, .no-print { display: none !important; } .container { max-width: none; padding: 0; } .work-card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🌊</div>
+    <div>
+      <h1>廣達護河行動 × 國際教育</h1>
+      <p>彰化縣竹塘鄉土庫國小｜三關闖關・一節課 40 分鐘完成</p>
+    </div>
+  </div>
+  <nav class="nav-tabs" role="tablist">
+    <button class="nav-tab active" data-tab="slides">📺 課堂簡報</button>
+    <button class="nav-tab" data-tab="world">🌍 世界怎麼解決</button>
+    <button class="nav-tab" data-tab="student">📝 學生學習單（3 關）</button>
+    <button class="nav-tab" data-tab="teacher">👩‍🏫 教師收集後台 <span class="badge-count" id="navCount">0</span></button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- ==================== 1. 課堂簡報模式 ==================== -->
+  <section id="panel-slides" class="panel active">
+    <div class="slide-toolbar no-print">
+      <div class="btn-row">
+        <span style="font-weight:800;color:#0c4a6e;">第 <span id="slideNum">1</span> / <span id="slideTotal">6</span> 頁</span>
+        <button class="btn btn-outline btn-sm" id="btnFullscreen">⛶ 全螢幕投影</button>
+        <button class="btn btn-primary btn-sm" id="btnJumpStudent">看世界怎麼解決 →</button>
+      </div>
+      <div class="timer-box">
+        <span>⏱ 40 分鐘</span>
+        <span id="timerDisplay" style="font-variant-numeric:tabular-nums;">40:00</span>
+        <button class="btn btn-primary btn-sm" id="btnTimerToggle">開始</button>
+        <button class="btn btn-outline btn-sm" id="btnTimerReset">重設</button>
+      </div>
+    </div>
+
+    <div class="slide-stage" id="slideStage">
+      <div id="slideContent"></div>
+      <div class="slide-footer no-print">
+        <button class="btn btn-outline btn-sm" id="btnSlidePrev">← 上一頁</button>
+        <div class="slide-dots" id="slideDots"></div>
+        <button class="btn btn-primary btn-sm" id="btnSlideNext">下一頁 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 1.5 世界怎麼解決（獨立動畫互動頁） ==================== -->
+  <section id="panel-world" class="panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2>🌍 世界怎麼解決？滑鼠移上去看「問題 → 解方」動畫！</h2>
+          <p class="sub" style="margin-bottom:0;">預設先顯示<strong>河流遇到的問題</strong>；把<strong>滑鼠移到圖上（平板用手指點一下）</strong>，就會出現那個國家的解決方案！</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="switchTab('student')">看完去闖關（學生學習單）→</button>
+      </div>
+    </div>
+
+    <div class="world-grid">
+
+      <!-- 1. 韓國・清溪川 -->
+      <article class="world-card" onclick="this.classList.toggle('revealed')">
+        <div class="scene-box">
+          <div class="scene-before">
+            <span class="scene-badge anim-pulse">❌ 問題：水泥加蓋</span>
+            <svg viewBox="0 0 400 225" aria-label="清溪川問題示意圖">
+              <rect width="400" height="225" fill="#cbd5e1"/>
+              <rect y="0" width="400" height="72" fill="#e2e8f0"/>
+              <!-- dark buried tunnel -->
+              <rect y="128" width="400" height="97" fill="#334155"/>
+              <path d="M0 165 Q50 155 100 165 T200 165 T300 165 T400 165 V225 H0 Z" fill="#1e293b"/>
+              <path class="anim-drift" d="M20 185 Q70 178 120 185 T220 185 T320 185" stroke="#475569" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <!-- concrete slab & cars -->
+              <rect y="92" width="400" height="38" fill="#64748b"/>
+              <line x1="0" y1="111" x2="400" y2="111" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="16 14"/>
+              <g class="anim-drift">
+                <rect x="68" y="68" width="66" height="26" rx="7" fill="#ef4444"/>
+                <rect x="82" y="57" width="38" height="16" rx="5" fill="#fca5a5"/>
+                <circle cx="84" cy="95" r="7" fill="#0f172a"/><circle cx="118" cy="95" r="7" fill="#0f172a"/>
+              </g>
+              <g>
+                <rect x="245" y="70" width="70" height="24" rx="7" fill="#475569"/>
+                <circle cx="262" cy="95" r="7" fill="#0f172a"/><circle cx="298" cy="95" r="7" fill="#0f172a"/>
+              </g>
+              <!-- warning -->
+              <text x="200" y="198" text-anchor="middle" fill="#fca5a5" font-size="16" font-weight="800">黑暗臭水溝・沒有陽光也沒有魚</text>
+            </svg>
+          </div>
+          <div class="scene-after">
+            <span class="scene-badge sol">✅ 解方：掀蓋復育</span>
+            <svg viewBox="0 0 400 225" aria-label="清溪川復育示意圖">
+              <defs><linearGradient id="skyKr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs>
+              <rect width="400" height="225" fill="url(#skyKr)"/>
+              <circle cx="330" cy="42" r="24" fill="#fde047" class="anim-float"/>
+              <!-- green banks -->
+              <path d="M0 135 Q90 112 130 148 L130 225 H0 Z" fill="#22c55e"/>
+              <path d="M400 135 Q310 112 270 148 L270 225 H400 Z" fill="#22c55e"/>
+              <circle cx="52" cy="112" r="22" fill="#15803d"/><rect x="48" y="128" width="8" height="22" fill="#78350f"/>
+              <circle cx="348" cy="112" r="22" fill="#15803d"/><rect x="344" y="128" width="8" height="22" fill="#78350f"/>
+              <!-- clear stream -->
+              <rect x="95" y="140" width="210" height="85" fill="#0ea5e9"/>
+              <path class="anim-drift" d="M105 162 Q145 154 185 162 T265 162" stroke="#bae6fd" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <!-- stepping stones -->
+              <rect x="135" y="182" width="26" height="10" rx="5" fill="#e2e8f0"/>
+              <rect x="184" y="182" width="26" height="10" rx="5" fill="#e2e8f0"/>
+              <rect x="233" y="182" width="26" height="10" rx="5" fill="#e2e8f0"/>
+              <!-- happy fish -->
+              <g class="anim-swim">
+                <ellipse cx="170" cy="205" rx="13" ry="6" fill="#fb923c"/>
+                <polygon points="158,205 150,199 150,211" fill="#fb923c"/>
+              </g>
+              <text x="200" y="96" text-anchor="middle" fill="#0c4a6e" font-size="16" font-weight="800">拆掉水泥蓋・重現清澈親水公園！</text>
+            </svg>
+          </div>
+          <span class="scene-hint">👆 滑鼠移上來看解方</span>
+        </div>
+        <div class="world-info">
+          <h3><span>🇰🇷 韓國・首爾清溪川</span><span class="chip">掀蓋復育</span></h3>
+          <div class="world-status-text">
+            <span class="txt-before">問題：厚厚水泥蓋住河流，變暗變臭、魚都不見了。</span>
+            <span class="txt-after">解方：拆掉高架橋與水泥板，讓陽光灑回河面、市民能親水散步！</span>
+          </div>
+          <div class="btn-row" style="margin-top:10px;justify-content:flex-end;">
+            <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); pickWorldCase('韓國・清溪川')">選這個當我的借鏡 →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 日本・源兵衛川 -->
+      <article class="world-card" onclick="this.classList.toggle('revealed')">
+        <div class="scene-box">
+          <div class="scene-before">
+            <span class="scene-badge anim-pulse">❌ 問題：垃圾堆積</span>
+            <svg viewBox="0 0 400 225" aria-label="源兵衛川問題示意圖">
+              <rect width="400" height="225" fill="#d1d5db"/>
+              <rect y="110" width="400" height="115" fill="#6b7280"/>
+              <path d="M0 140 Q60 130 120 140 T240 140 T360 140 T400 140 V225 H0 Z" fill="#4b5563"/>
+              <!-- floating trash -->
+              <text x="72" y="160" font-size="30" class="anim-float">🧴</text>
+              <text x="165" y="176" font-size="28" class="anim-drift">🥤</text>
+              <text x="275" y="156" font-size="28" class="anim-float">🗑️</text>
+              <text x="200" y="78" text-anchor="middle" fill="#374151" font-size="16" font-weight="800">水圳漂滿垃圾・沒有水草和生命</text>
+            </svg>
+          </div>
+          <div class="scene-after">
+            <span class="scene-badge sol">✅ 解方：社區護水</span>
+            <svg viewBox="0 0 400 225" aria-label="源兵衛川解決方案示意圖">
+              <rect width="400" height="225" fill="#e0f2fe"/>
+              <rect y="118" width="400" height="107" fill="#0ea5e9"/>
+              <!-- swaying water grass -->
+              <path class="anim-sway" d="M60 225 Q48 180 65 152" stroke="#16a34a" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <path class="anim-sway" d="M88 225 Q102 185 82 158" stroke="#22c55e" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path class="anim-sway" d="M312 225 Q298 180 318 150" stroke="#16a34a" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <!-- clean ripples & kids -->
+              <text x="145" y="112" font-size="34" class="anim-float">🧒</text>
+              <text x="195" y="112" font-size="34" class="anim-float">👧</text>
+              <text x="250" y="108" font-size="30">🌿</text>
+              <g class="anim-swim">
+                <ellipse cx="185" cy="188" rx="14" ry="6" fill="#facc15"/>
+                <polygon points="172,188 164,182 164,194" fill="#facc15"/>
+              </g>
+              <text x="200" y="54" text-anchor="middle" fill="#065f46" font-size="16" font-weight="800">社區與學生一起清垃圾、復育水草！</text>
+            </svg>
+          </div>
+          <span class="scene-hint">👆 滑鼠移上來看解方</span>
+        </div>
+        <div class="world-info">
+          <h3><span>🇯🇵 日本・三島源兵衛川</span><span class="chip">社區護水</span></h3>
+          <div class="world-status-text">
+            <span class="txt-before">問題：寶特瓶與垃圾堆在灌溉水圳，水質變髒。</span>
+            <span class="txt-after">解方：居民與小學生定期淨溪、種水草，讓水圳變成清澈教室！</span>
+          </div>
+          <div class="btn-row" style="margin-top:10px;justify-content:flex-end;">
+            <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); pickWorldCase('日本・源兵衛川')">選這個當我的借鏡 →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 荷蘭・生態護岸 -->
+      <article class="world-card" onclick="this.classList.toggle('revealed')">
+        <div class="scene-box">
+          <div class="scene-before">
+            <span class="scene-badge anim-pulse">❌ 問題：水泥高牆</span>
+            <svg viewBox="0 0 400 225" aria-label="荷蘭護岸問題示意圖">
+              <rect width="400" height="225" fill="#e2e8f0"/>
+              <!-- steep concrete walls -->
+              <rect x="0" y="55" width="76" height="170" fill="#64748b"/>
+              <rect x="324" y="55" width="76" height="170" fill="#64748b"/>
+              <rect x="76" y="108" width="248" height="117" fill="#0284c7"/>
+              <!-- rapid flow arrows -->
+              <path class="anim-drift" d="M120 135 H240 M228 126 L242 135 L228 144" stroke="#bae6fd" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path class="anim-drift" d="M140 172 H260 M248 163 L262 172 L248 181" stroke="#bae6fd" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <text x="200" y="88" text-anchor="middle" fill="#991b1b" font-size="16" font-weight="800">水流又急又陡・魚蝦沒有地方躲</text>
+            </svg>
+          </div>
+          <div class="scene-after">
+            <span class="scene-badge sol">✅ 解方：生態護岸</span>
+            <svg viewBox="0 0 400 225" aria-label="荷蘭生態護岸解決方案示意圖">
+              <rect width="400" height="225" fill="#bae6fd"/>
+              <!-- terraced green banks -->
+              <path d="M0 78 L80 98 L125 148 L125 225 H0 Z" fill="#16a34a"/>
+              <path d="M400 78 L320 98 L275 148 L275 225 H400 Z" fill="#16a34a"/>
+              <rect x="110" y="138" width="180" height="87" fill="#0ea5e9"/>
+              <path class="anim-sway" d="M118 190 Q108 158 122 136" stroke="#15803d" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path class="anim-sway" d="M282 190 Q292 158 278 136" stroke="#15803d" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <text x="56" y="92" font-size="28" class="anim-float">🦆</text>
+              <g class="anim-swim">
+                <ellipse cx="190" cy="182" rx="13" ry="6" fill="#34d399"/>
+                <polygon points="178,182 170,176 170,188" fill="#34d399"/>
+              </g>
+              <text x="200" y="54" text-anchor="middle" fill="#065f46" font-size="16" font-weight="800">緩坡綠色護岸・防洪又有生態棲地！</text>
+            </svg>
+          </div>
+          <span class="scene-hint">👆 滑鼠移上來看解方</span>
+        </div>
+        <div class="world-info">
+          <h3><span>🇳🇱 荷蘭・運河生態護岸</span><span class="chip">與水共生</span></h3>
+          <div class="world-status-text">
+            <span class="txt-before">問題：筆直水泥堤防讓水流太急，魚蝦與水鳥沒有家。</span>
+            <span class="txt-after">解方：改成階梯式綠色生態護岸，讓水流變緩、魚鳥安心回來！</span>
+          </div>
+          <div class="btn-row" style="margin-top:10px;justify-content:flex-end;">
+            <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); pickWorldCase('荷蘭・生態護岸')">選這個當我的借鏡 →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 太平洋垃圾帶 -->
+      <article class="world-card" onclick="this.classList.toggle('revealed')">
+        <div class="scene-box">
+          <div class="scene-before">
+            <span class="scene-badge anim-pulse">❌ 問題：流向大海</span>
+            <svg viewBox="0 0 400 225" aria-label="太平洋垃圾帶問題示意圖">
+              <rect width="400" height="225" fill="#0369a1"/>
+              <!-- Taiwan river edge -->
+              <path d="M0 0 L80 0 L105 90 L70 225 L0 225 Z" fill="#22c55e"/>
+              <path d="M35 80 Q95 95 145 120" stroke="#38bdf8" stroke-width="18" fill="none" stroke-linecap="round"/>
+              <!-- ocean currents carrying bottles -->
+              <path class="anim-drift" d="M120 120 Q200 100 275 135" stroke="#bae6fd" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+              <text x="148" y="128" font-size="24" class="anim-drift">🧴</text>
+              <text x="235" y="110" font-size="24" class="anim-float">🥤</text>
+              <text x="295" y="148" font-size="26" class="anim-float">🧴</text>
+              <text x="325" y="196" font-size="28" class="anim-swim">🐢</text>
+              <text x="225" y="54" text-anchor="middle" fill="#fecaca" font-size="16" font-weight="800">沒撿起的寶特瓶・隨洋流危害海龜</text>
+            </svg>
+          </div>
+          <div class="scene-after">
+            <span class="scene-badge sol">✅ 解方：河口攔截</span>
+            <svg viewBox="0 0 400 225" aria-label="河口攔截解決方案示意圖">
+              <rect width="400" height="225" fill="#0284c7"/>
+              <path d="M0 0 L80 0 L105 90 L70 225 L0 225 Z" fill="#22c55e"/>
+              <path d="M35 80 Q95 95 145 120" stroke="#7dd3fc" stroke-width="18" fill="none" stroke-linecap="round"/>
+              <!-- floating barrier & net boat -->
+              <line x1="142" y1="68" x2="142" y2="178" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
+              <text x="108" y="112" font-size="22">🧴</text>
+              <text x="112" y="152" font-size="28" class="anim-float">🚢</text>
+              <!-- clean ocean turtle -->
+              <text x="285" y="155" font-size="34" class="anim-swim">🐢</text>
+              <text x="240" y="96" font-size="22" class="anim-float">✨</text>
+              <text x="245" y="54" text-anchor="middle" fill="#dcfce7" font-size="16" font-weight="800">在出海口前攔截塑膠・守護世界海洋！</text>
+            </svg>
+          </div>
+          <span class="scene-hint">👆 滑鼠移上來看解方</span>
+        </div>
+        <div class="world-info">
+          <h3><span>🌏 太平洋垃圾帶（跨國海廢）</span><span class="chip">全球責任</span></h3>
+          <div class="world-status-text">
+            <span class="txt-before">問題：河流垃圾沒被攔住，會一路漂進海洋變成跨國危機。</span>
+            <span class="txt-after">解方：用攔截浮柵與淨水小船守住出海口，讓海洋恢復乾淨！</span>
+          </div>
+          <div class="btn-row" style="margin-top:10px;justify-content:flex-end;">
+            <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); pickWorldCase('太平洋垃圾帶')">選這個當我的借鏡 →</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== 2. 學生學習單（清楚 3 關闖關） ==================== -->
+  <section id="panel-student" class="panel">
+    <div class="card" style="padding:14px 18px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <strong style="color:#0c4a6e;font-size:1.08rem;">🎮 只要 3 關，大多用「點選」就能完成！</strong>
+          <div style="font-size:0.84rem;color:#475569;">你的選擇會自動存檔，最後一關按「送出給老師」就完成今天任務。</div>
+        </div>
+        <span class="chip" id="cloudStatusStudent"><span class="status-dot" id="cloudDotStudent"></span>本機／代碼模式</span>
+      </div>
+    </div>
+
+    <!-- Clear 3-Mission Progress Bar -->
+    <div class="step-bar no-print">
+      <button class="step-pill active" data-step="1">
+        <div class="sp-num">1</div>
+        <div><div class="sp-title">發現問題</div><div class="sp-sub">選在地問題 × 學哪一國（10分）</div></div>
+      </button>
+      <button class="step-pill" data-step="2">
+        <div class="sp-num">2</div>
+        <div><div class="sp-title">解題配方</div><div class="sp-sub">點選程式＋拼積木＋試玩（15分）</div></div>
+      </button>
+      <button class="step-pill" data-step="3">
+        <div class="sp-num">3</div>
+        <div><div class="sp-title">承諾與送出</div><div class="sp-sub">做徽章＋交給老師（10分）</div></div>
+      </button>
+    </div>
+
+    <!-- ========== 第 1 關：發現問題 ========== -->
+    <div class="step-pane" data-step-pane="1">
+      <div class="card">
+        <div class="mission-banner">
+          <div class="m-num">1</div>
+          <div>
+            <strong>第 1 關｜先填自己是誰，再「點選」1 個在地問題 + 1 個國際靈感</strong>
+            <div class="m-desc">不用自己從零想題目，直接看卡片挑你最想解決的！</div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:16px;">
+          <label class="field">班級<input type="text" id="stuClass" placeholder="例如：五年甲班" /></label>
+          <label class="field">座號<input type="number" id="stuSeat" min="1" max="50" placeholder="12" /></label>
+          <label class="field">姓名 *<input type="text" id="stuName" placeholder="請填真實姓名" /></label>
+          <label class="field">小隊（選填）<input type="text" id="stuTeam" placeholder="例如：黑金護河隊" /></label>
+        </div>
+
+        <h3>（1）你在竹塘／家鄉想解決哪一個河流問題？（點選 1 張）</h3>
+        <div class="grid-3" id="localProblemGrid"></div>
+
+        <h3>（2）我們可以向哪一個國家借鏡？（點選 1 張）</h3>
+        <div class="grid-4" id="caseGrid"></div>
+
+        <h3>（3）看句子，選 2 個詞完成你的「護河一句話」</h3>
+        <div class="sentence-box">
+          我發現竹塘的
+          <select id="sentPlace">
+            <option value="八堡圳支線">八堡圳支線</option>
+            <option value="濁水溪河畔">濁水溪河畔</option>
+            <option value="學校旁排水溝">學校旁排水溝</option>
+          </select>
+          常常有 <span class="pill-echo" id="echoProblem">（請先點選上方問題）</span>，
+          我想學 <span class="pill-echo" id="echoCase">（請先點選上方國家）</span> 的做法：
+          <select id="sentAction">
+            <option value="掀開蓋子讓河流重見陽光">掀開蓋子讓河流重見陽光</option>
+            <option value="號召大家定期清理水圳垃圾">號召大家定期清理水圳垃圾</option>
+            <option value="打造讓魚蝦能休息的生態護岸">打造讓魚蝦能休息的生態護岸</option>
+            <option value="在出海口前攔截塑膠不進大海">在出海口前攔截塑膠不進大海</option>
+          </select>
+          ！
+        </div>
+
+        <div class="btn-row" style="justify-content:flex-end;margin-top:16px;">
+          <button class="btn btn-primary" onclick="goStep(2)">完成第 1 關，進入第 2 關 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 第 2 關：解題程式配方 + 積木 + 模擬 ========== -->
+    <div class="step-pane" data-step-pane="2" style="display:none;">
+      <div class="card">
+        <div class="mission-banner">
+          <div class="m-num">2</div>
+          <div>
+            <strong>第 2 關｜用「程式思維」設計解方（3 個小動作）</strong>
+            <div class="m-desc">先點選你的遊戲配方 → 再拼對關鍵積木 → 最後試玩 20 秒模擬器！</div>
+          </div>
+        </div>
+
+        <h3>動作 A｜點選你的「護河遊戲配方」（每一行選 1 個）</h3>
+        <div class="recipe-group">
+          <div class="recipe-label">① 誰是主角，怎麼幫河流？</div>
+          <div class="chip-row" data-recipe="hero">
+            <button type="button" class="opt-chip" data-val="淨水小船（左右鍵接垃圾）">🚢 淨水小船（左右鍵接垃圾）</button>
+            <button type="button" class="opt-chip" data-val="AI 分類夾（滑鼠點擊分類）">🤖 AI 分類夾（滑鼠點擊分類）</button>
+            <button type="button" class="opt-chip" data-val="生態閘門（開關攔截塑膠）">🚧 生態閘門（開關攔截塑膠）</button>
+          </div>
+        </div>
+        <div class="recipe-group">
+          <div class="recipe-label">② 沒接住垃圾，程式要怎麼提醒全球危機？</div>
+          <div class="chip-row" data-recipe="alert">
+            <button type="button" class="opt-chip" data-val="海廢危機 +1（流進太平洋）">🌏 海廢危機 +1（流進太平洋）</button>
+            <button type="button" class="opt-chip" data-val="愛心生命 -1">❤️ 愛心生命 -1</button>
+            <button type="button" class="opt-chip" data-val="跳出海龜求救警告">🐢 跳出海龜求救警告</button>
+          </div>
+        </div>
+        <div class="recipe-group">
+          <div class="recipe-label">③ 什麼條件算「護河成功」？</div>
+          <div class="chip-row" data-recipe="goal">
+            <button type="button" class="opt-chip" data-val="淨化分數達 10 分">🏆 淨化分數達 10 分</button>
+            <button type="button" class="opt-chip" data-val="20 秒內海廢 ≤ 2 個">🛡️ 20 秒內海廢 ≤ 2 個</button>
+            <button type="button" class="opt-chip" data-val="復育 5 種原生魚鳥">🐟 復育 5 種原生魚鳥</button>
+          </div>
+        </div>
+
+        <hr style="border:0;border-top:1.5px solid var(--border);margin:18px 0;" />
+
+        <h3>動作 B｜把關鍵的 Scratch 積木選對（卡關可點「看提示」）</h3>
+        <div class="scratch-wrap">
+          <div class="sblock event">⚑ 當綠旗被點擊 → 淨化分數設為 0｜海廢危機設為 0</div>
+          <div class="sblock control">
+            ① 放入
+            <select id="blk1">
+              <option value="">— 選積木 —</option>
+              <option value="forever">重複無限次</option>
+              <option value="wait1">等待 1 秒</option>
+              <option value="stop">停止全部</option>
+            </select>
+            （讓程式一直檢查按鍵與寶特瓶）
+          </div>
+          <div class="sblock-indent">
+            <div class="sblock sensing">
+              如果 &lt;按下 [向右鍵]&gt; → ② x 改變
+              <select id="blk2">
+                <option value="">— 數字 —</option>
+                <option value="10">10（往右）</option>
+                <option value="-10">-10（往左）</option>
+              </select>
+            </div>
+            <div class="sblock sensing">
+              如果 &lt;碰到 [寶特瓶]&gt; → ③
+              <select id="blk3">
+                <option value="">— 動作 —</option>
+                <option value="add1">淨化分數 +1，寶特瓶回到上方</option>
+                <option value="onlyAdd">淨化分數 +1（留在原地）</option>
+              </select>
+            </div>
+            <div class="sblock control">
+              如果 &lt;寶特瓶掉出底部（y &lt; -170）&gt; → ④
+              <select id="blk4">
+                <option value="">— 提醒 —</option>
+                <option value="leak">海廢危機 +1（代表流向大海）</option>
+                <option value="score">淨化分數 +10</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-accent btn-sm" id="btnCheckBlocks">✅ 檢查積木（共 4 題）</button>
+          <button class="btn btn-outline btn-sm" id="btnToggleHint">💡 看小提示</button>
+          <span id="blockResult" style="font-weight:800;color:#0c4a6e;"></span>
+        </div>
+        <div class="hint-box" id="hintBox">
+          <strong>💡 小老師提示：</strong>① 要一直檢查按鍵 → 選「重複無限次」。② 舞台往右 X 座標會變大 → 選「+10」。③ 加分後要「回到上方」，不然分數會狂跳！④ 沒接住代表流向大海 → 選「海廢危機 +1」。
+        </div>
+
+        <hr style="border:0;border-top:1.5px solid var(--border);margin:18px 0;" />
+
+        <h3>動作 C｜試玩 20 秒模擬器：改改看速度，再勾選你的發現</h3>
+        <div class="sim-layout">
+          <div>
+            <canvas id="simCanvas" width="520" height="320"></canvas>
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="btn btn-primary btn-sm" id="btnSimStart">▶ 開始 20 秒模擬</button>
+              <button class="btn btn-outline btn-sm" id="btnSimLeft">⬅ 左移</button>
+              <button class="btn btn-outline btn-sm" id="btnSimRight">右移 ➡</button>
+              <span id="simTimerText" style="font-weight:800;color:#0c4a6e;margin-left:auto;">剩餘 20 秒</span>
+            </div>
+          </div>
+          <div>
+            <div class="sim-stats">
+              <div class="stat-mini"><div class="val" id="simScoreVal">0</div><div class="lbl">淨化分數</div></div>
+              <div class="stat-mini"><div class="val" id="simLeakVal" style="color:#dc2626;">0</div><div class="lbl">流入大海</div></div>
+              <div class="stat-mini"><div class="val" id="simBestVal" style="color:#059669;">0</div><div class="lbl">最佳紀錄</div></div>
+            </div>
+            <div class="slider-row">
+              <label>小船速度 <span id="lblBoatSpeed">12</span></label>
+              <input type="range" id="rngBoatSpeed" min="6" max="20" value="12" />
+            </div>
+            <div class="slider-row">
+              <label>水流掉落速度 <span id="lblDropSpeed">4</span></label>
+              <input type="range" id="rngDropSpeed" min="2" max="9" value="4" />
+            </div>
+            <div style="font-weight:800;font-size:0.88rem;color:#0c4a6e;margin:8px 0 6px;">勾選你玩完後的發現（可複選）：</div>
+            <div class="check-list">
+              <label><input type="checkbox" class="sim-finding" value="調快小船速度更容易守住出海口" /> 調快小船速度更容易守住出海口</label>
+              <label><input type="checkbox" class="sim-finding" value="水流變快時要提早預判位置" /> 水流變快時要提早預判位置</label>
+              <label><input type="checkbox" class="sim-finding" value="漂流木是自然物，接到會扣分" /> 漂流木是自然物，接到會扣分</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="justify-content:space-between;margin-top:18px;">
+          <button class="btn btn-outline" onclick="goStep(1)">← 回第 1 關</button>
+          <button class="btn btn-primary" onclick="goStep(3)">完成第 2 關，前往送出 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 第 3 關：雙語承諾與送出 ========== -->
+    <div class="step-pane" data-step-pane="3" style="display:none;">
+      <div class="card">
+        <div class="mission-banner">
+          <div class="m-num">3</div>
+          <div>
+            <strong>第 3 關｜選一句「河流大使」承諾，一鍵交給老師！</strong>
+            <div class="m-desc">點選下方範例句就能直接套用，也可以自己改幾個字，右側會即時長出你的專屬徽章。</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div style="font-weight:800;font-size:0.92rem;color:#0c4a6e;margin-bottom:6px;">🇹🇼 點一下套用中文承諾（也可以自己改寫）</div>
+            <div class="chip-row" style="margin-bottom:8px;">
+              <button type="button" class="opt-chip" onclick="setZh('我每天自備水壺，少用一次性寶特瓶，守護濁水溪！')">少用寶特瓶</button>
+              <button type="button" class="opt-chip" onclick="setZh('垃圾不落地，不讓家鄉塑膠流到太平洋傷害海龜。')">不讓塑膠進海</button>
+              <button type="button" class="opt-chip" onclick="setZh('我會把八堡圳的故事分享給同學和外國朋友！')">分享水圳故事</button>
+            </div>
+            <textarea id="stuPledgeZh" placeholder="點上方按鈕或自己打一句中文護河承諾…"></textarea>
+
+            <div style="font-weight:800;font-size:0.92rem;color:#0c4a6e;margin:14px 0 6px;">🌍 點一下套用英文承諾</div>
+            <div class="chip-row" style="margin-bottom:8px;">
+              <button type="button" class="opt-chip" onclick="setEn('Clean rivers in Taiwan help protect our one global ocean.')">乾淨河流守護地球海洋</button>
+              <button type="button" class="opt-chip" onclick="setEn('I say no to plastic bottles to keep our river clean.')">我對塑膠瓶說不</button>
+              <button type="button" class="opt-chip" onclick="setEn('Small actions at school can change the world.')">小行動改變世界</button>
+            </div>
+            <textarea id="stuPledgeEn" placeholder="Clean rivers in Taiwan help protect our one global ocean."></textarea>
+          </div>
+
+          <div>
+            <div class="badge-preview">
+              <div class="b-tag">🌟 廣達河流大使｜River Ambassador</div>
+              <h3 id="bpName">土庫國小・小小護河家</h3>
+              <div style="font-size:0.86rem;opacity:0.92;" id="bpSummary">問題：— ｜ 借鏡：—</div>
+              <div style="margin-top:10px;font-size:0.96rem;font-weight:700;" id="bpZh">「點左邊按鈕選一句你的承諾！」</div>
+              <div class="b-en" id="bpEn">"Clean rivers in Taiwan help protect our one global ocean."</div>
+            </div>
+            <div class="chip green" style="margin-top:10px;" id="bpStats">積木 0/4｜模擬最佳 0 分｜流入大海 0 個</div>
+          </div>
+        </div>
+
+        <hr style="border:0;border-top:1.5px solid var(--border);margin:18px 0;" />
+
+        <h3>🚀 把作品交給老師（三選一）</h3>
+        <div class="btn-row">
+          <button class="btn btn-accent" id="btnSubmitCloud">📤 直接送出作品給老師</button>
+          <button class="btn btn-primary" id="btnCopyCode">📋 複製作品代碼</button>
+          <button class="btn btn-outline" id="btnDownloadJson">💾 下載作品檔 (.json)</button>
+          <button class="btn btn-outline" id="btnResetDraft" style="margin-left:auto;">🗑 清空重填</button>
+        </div>
+        <div id="submitFeedback" style="margin-top:10px;font-weight:700;color:#065f46;"></div>
+
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn btn-outline" onclick="goStep(2)">← 回第 2 關修改</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 教師收集與展演後台 ==================== -->
+  <section id="panel-teacher" class="panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h2>👩‍🏫 教師收集後台｜全班作品牆與統計</h2>
+          <p class="sub" style="margin-bottom:0;">
+            <span class="status-dot" id="cloudDotTeacher"></span>
+            <span id="cloudStatusTeacher">目前為本機收集模式（可拖曳 .json、貼上代碼，或串接 Google 試算表）</span>
+          </p>
+        </div>
+        <div class="btn-row no-print">
+          <button class="btn btn-primary btn-sm" id="btnOpenCloudModal">☁️ 雲端試算表設定</button>
+          <button class="btn btn-accent btn-sm" id="btnSyncCloud">🔄 同步雲端</button>
+          <button class="btn btn-outline btn-sm" id="btnExportCsv">📊 匯出 CSV</button>
+          <button class="btn btn-outline btn-sm" onclick="window.print()">🖨 列印</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="kpi-card"><div class="k-num" id="kpiTotal">0</div><div class="k-lbl">已收集作品數</div></div>
+      <div class="kpi-card"><div class="k-num" id="kpiAvgBlock" style="color:#059669;">0%</div><div class="k-lbl">積木平均正確率</div></div>
+      <div class="kpi-card"><div class="k-num" id="kpiAvgSim" style="color:#0284c7;">0</div><div class="k-lbl">模擬平均最佳分</div></div>
+      <div class="kpi-card"><div class="k-num" id="kpiTopCase" style="font-size:1.1rem;padding-top:8px;">—</div><div class="k-lbl">最熱門國際案例</div></div>
+    </div>
+
+    <div class="grid-2 no-print">
+      <div class="card">
+        <h3>📥 批次匯入學生作品檔（.json）</h3>
+        <div class="drop-zone" id="dropZone">
+          <div style="font-size:1.5rem;">📂</div>
+          <strong>點擊或拖曳全班的 .json 檔案到這裡</strong>
+          <input type="file" id="fileImportInput" accept=".json,application/json" multiple style="display:none;" />
+        </div>
+      </div>
+      <div class="card">
+        <h3>📋 貼上學生作品代碼（可多行）</h3>
+        <textarea id="pasteCodeInput" placeholder="貼上 RVR1:... 開頭的代碼"></textarea>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-primary btn-sm" id="btnImportCodes">＋ 加入作品牆</button>
+          <button class="btn btn-warn btn-sm" id="btnLoadDemo">🧪 載入 5 筆示範作品</button>
+          <button class="btn btn-outline btn-sm" id="btnClearTeacher" style="margin-left:auto;color:#dc2626;">清空</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>📊 學生選擇的「在地問題」</h3>
+        <div id="problemChart"><p class="sub" style="margin:0;">尚未有作品</p></div>
+      </div>
+      <div class="card">
+        <h3>🌍 學生選擇的「國際借鏡案例」</h3>
+        <div id="caseChart"><p class="sub" style="margin:0;">尚未有作品</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;" class="no-print">
+        <h3 style="margin:0;">🖼️ 全班作品牆（點卡片看詳情）</h3>
+        <div class="btn-row">
+          <select id="filterClass" style="width:auto;min-width:130px;"><option value="ALL">全部班級</option></select>
+          <input type="text" id="filterSearch" placeholder="搜尋姓名或關鍵字…" style="width:190px;" />
+        </div>
+      </div>
+      <div class="wall-grid" id="workWall"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0;color:#0c4a6e;" id="dmTitle">作品詳情</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('detailModal')">✕ 關閉</button>
+    </div>
+    <div id="dmBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="cloudModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0;color:#0c4a6e;">☁️ 串接 Google 試算表即時收集</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('cloudModal')">✕ 關閉</button>
+    </div>
+    <p class="sub">設定完成後複製「專屬課堂網址」給學生，學生按送出就直接進入老師的試算表與作品牆！</p>
+    <label class="field">Google Apps Script 網址（結尾為 /exec）
+      <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+    </label>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-primary btn-sm" id="btnSaveGas">💾 儲存並測試</button>
+      <button class="btn btn-outline btn-sm" id="btnCopyShareUrl">🔗 複製學生專屬網址</button>
+      <button class="btn btn-outline btn-sm" id="btnClearGas">解除串接</button>
+    </div>
+    <div id="gasMsg" style="margin-top:8px;font-weight:700;font-size:0.9rem;"></div>
+    <div class="btn-row" style="margin:14px 0 8px;">
+      <button class="btn btn-accent btn-sm" id="btnCopyGasCode">📋 複製 Apps Script 程式碼</button>
+    </div>
+    <pre class="code-box" id="gasCodePreview"></pre>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ==================== 題庫與選項資料 ====================
+const LOCAL_PROBLEMS = [
+  { id: 'plastic', emoji: '🧴', title: '寶特瓶與塑膠垃圾', desc: '水溝或河邊常見塑膠垃圾，下雨會一路沖到大海。' },
+  { id: 'covered', emoji: '🧱', title: '水圳加蓋變陰暗', desc: '原本清澈的水圳被水泥蓋住，大家漸漸忘記它。' },
+  { id: 'flood',   emoji: '🌧️', title: '豪雨漂流木與沖刷', desc: '大雨一來水流變急，垃圾與自然漂流木全混在一起。' }
+];
+
+const INTL_CASES = [
+  { id: 'korea', flag: '🇰🇷', name: '韓國・清溪川', tag: '掀蓋復育', desc: '拆掉水泥蓋子，讓臭水溝重現清澈魚群。' },
+  { id: 'japan', flag: '🇯🇵', name: '日本・源兵衛川', tag: '社區護水', desc: '大人小孩一起護水草、清垃圾。' },
+  { id: 'nl',    flag: '🇳🇱', name: '荷蘭・生態護岸', tag: '與水共生', desc: '保留自然空間給魚兒與水鳥棲息。' },
+  { id: 'ocean', flag: '🌏', name: '太平洋垃圾帶', tag: '全球海廢', desc: '阻止台灣河流塑膠漂向世界海洋。' }
+];
+
+const BLOCK_ANSWERS = { blk1: 'forever', blk2: '10', blk3: 'add1', blk4: 'leak' };
+
+const SLIDES = [
+  {
+    meta: '開場｜彰化竹塘 × 全球 SDGs',
+    title: '🌊 護河行動 × 國際視野\n只要 3 關就能完成的一節課！',
+    body: `
+      <div class="slide-grid">
+        <div class="slide-tile"><h4>第 1 關｜發現問題（10 分）</h4><p>點選 1 個竹塘在地問題 ＋ 1 個國際借鏡國家，完成一句話！</p></div>
+        <div class="slide-tile green"><h4>第 2 關｜解題配方（15 分）</h4><p>點選遊戲配方 → 拼 4 塊積木 → 試玩 20 秒模擬器！</p></div>
+        <div class="slide-tile amber"><h4>第 3 關｜承諾送出（10 分）</h4><p>一鍵套用中英文承諾，產生徽章直接交給老師！</p></div>
+      </div>`
+  },
+  {
+    meta: '第 1 關引導｜在地 × 國際對照',
+    title: '先看世界怎麼解決「跟我們一樣的問題」',
+    body: `
+      <div class="slide-grid">
+        <div class="slide-tile"><h4>🇰🇷 韓國・清溪川</h4><p>問題：水溝被水泥加蓋<br>解方：<strong>掀蓋復育</strong>，讓魚回來</p></div>
+        <div class="slide-tile green"><h4>🇯🇵 日本・源兵衛川</h4><p>問題：水圳有垃圾<br>解方：<strong>社區與學生一起護水</strong></p></div>
+        <div class="slide-tile"><h4>🇳🇱 荷蘭・生態護岸</h4><p>問題：水流急、缺棲地<br>解方：<strong>生態護岸</strong>與水共生</p></div>
+        <div class="slide-tile amber"><h4>🌏 太平洋垃圾帶</h4><p>問題：河流寶特瓶流進海<br>解方：<strong>出海口前攔截塑膠</strong></p></div>
+      </div>`
+  },
+  {
+    meta: '第 2 關引導｜拆解程式思維',
+    title: '把「護河遊戲」變成 3 個清楚的選擇題',
+    body: `
+      <div class="slide-grid">
+        <div class="slide-tile"><h4>① 主角怎麼幫河流？</h4><p>淨水小船／AI 分類夾／生態閘門</p></div>
+        <div class="slide-tile amber"><h4>② 沒接住怎麼提醒？</h4><p>海廢危機 +1／扣愛心／海龜求救</p></div>
+        <div class="slide-tile green"><h4>③ 什麼算過關？</h4><p>接滿 10 分／海廢 ≤ 2／復育 5 種生物</p></div>
+      </div>`
+  },
+  {
+    meta: '第 2 關引導｜4 塊關鍵 Scratch 積木',
+    title: '拼積木之前，先記住這 4 個秘密',
+    body: `
+      <div class="slide-grid">
+        <div class="slide-tile"><h4>① 迴圈</h4><p>用「<strong>重複無限次</strong>」一直檢查按鍵</p></div>
+        <div class="slide-tile"><h4>② X 座標</h4><p>往右是 <strong>+10</strong>，往左是 <strong>-10</strong></p></div>
+        <div class="slide-tile green"><h4>③ 防狂跳</h4><p>碰到寶特瓶加分後，要立刻「<strong>回到上方</strong>」</p></div>
+        <div class="slide-tile amber"><h4>④ 全球責任</h4><p>掉出底部就讓「<strong>海廢危機 +1</strong>」</p></div>
+      </div>`
+  },
+  {
+    meta: '第 2 關實作｜模擬器探究',
+    title: '調調看「小船速度」與「水流速度」',
+    body: `
+      <p style="font-size:1.1rem;">按下 <strong>「開始 20 秒模擬」</strong>，觀察：</p>
+      <div class="slide-grid">
+        <div class="slide-tile"><h4>🚢 小船速度變快</h4><p>接到的寶特瓶會變多嗎？會不會守住出海口？</p></div>
+        <div class="slide-tile amber"><h4>🪵 遇到自然漂流木</h4><p>它不是垃圾，不要誤接喔！（會扣 1 分）</p></div>
+      </div>`
+  },
+  {
+    meta: '第 3 關＆成果展示',
+    title: '🎉 完成徽章 → 送出作品 → 全班一起看！',
+    body: `
+      <p style="font-size:1.1rem;">老師切換到 <strong>「👩‍🏫 教師收集後台」</strong>，立刻看見：</p>
+      <div class="slide-grid">
+        <div class="slide-tile"><h4>📊 大家最關心什麼問題？</h4><p>用長條圖看全班的在地問題與國際選擇。</p></div>
+        <div class="slide-tile green"><h4>🌟 河流大使作品牆</h4><p>請 2 位同學分享他的「一句話承諾」與模擬最高分！</p></div>
+      </div>`
+  }
+];
+
+const GAS_SCRIPT_SNIPPET = `const SHEET_NAME = 'Submissions';
+function getOrCreateSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(['id','submittedAt','className','seatNo','studentName','teamName','localProblem','intlCase','sentence','recipe','blockScore','blockTotal','simBestScore','simLeaked','simFindings','pledgeZh','pledgeEn','rawJson']);
+  }
+  return sheet;
+}
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents || '{}');
+  const sheet = getOrCreateSheet();
+  const id = data.id || ('sub_' + Date.now());
+  const ts = data.submittedAt || new Date().toISOString();
+  sheet.appendRow([id, ts, data.className||'', data.seatNo||'', data.studentName||'', data.teamName||'', data.localProblem||'', data.intlCase||'', data.sentence||'', JSON.stringify(data.recipe||{}), data.blockScore||0, data.blockTotal||4, data.sim?.bestScore||0, data.sim?.leaked||0, (data.sim?.findings||[]).join(';'), data.pledgeZh||'', data.pledgeEn||'', JSON.stringify({...data, id, submittedAt: ts})]);
+  return ContentService.createTextOutput(JSON.stringify({ok:true,id})).setMimeType(ContentService.MimeType.JSON);
+}
+function doGet() {
+  const sheet = getOrCreateSheet();
+  const rows = sheet.getDataRange().getValues();
+  const items = rows.slice(1).map(r => { try { return JSON.parse(r[17]); } catch { return null; } }).filter(Boolean);
+  return ContentService.createTextOutput(JSON.stringify({ok:true,items})).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+const LS_DRAFT = 'river_intl_v2_draft';
+const LS_SUBMISSIONS = 'river_intl_v2_subs';
+const LS_GAS_URL = 'river_intl_gas_url_v1';
+
+// ==================== 共用狀態 ====================
+let selectedProblem = LOCAL_PROBLEMS[0].title;
+let selectedCase = INTL_CASES[0].name;
+let recipe = { hero: '淨水小船（左右鍵接垃圾）', alert: '海廢危機 +1（流進太平洋）', goal: '淨化分數達 10 分' };
+let simBestScore = 0;
+let simLastLeaked = 0;
+
+const $ = (id) => document.getElementById(id);
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._tm); toast._tm = setTimeout(() => t.classList.remove('show'), 2500);
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function b64Enc(str) { return btoa(unescape(encodeURIComponent(str))); }
+function b64Dec(str) { return decodeURIComponent(escape(atob(str))); }
+function getGasUrl() {
+  const u = new URLSearchParams(location.search).get('gas');
+  if (u && u.startsWith('http')) { localStorage.setItem(LS_GAS_URL, u.trim()); return u.trim(); }
+  return (localStorage.getItem(LS_GAS_URL) || '').trim();
+}
+function updateCloudBadges() {
+  const online = Boolean(getGasUrl());
+  $('cloudDotStudent').className = 'status-dot' + (online ? ' online' : '');
+  $('cloudDotTeacher').className = 'status-dot' + (online ? ' online' : '');
+  $('cloudStatusStudent').lastChild.textContent = online ? '已連線老師雲端（直接送出）' : '本機／代碼模式';
+  $('cloudStatusTeacher').textContent = online
+    ? '已串接 Google 試算表雲端（按「同步雲端」抓取最新作品）'
+    : '目前為本機收集模式（可拖曳 .json、貼上代碼，或串接 Google 試算表）';
+}
+
+// ==================== 分頁切換 ====================
+document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+function switchTab(tab) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+  if (tab === 'teacher') renderTeacher();
+  if (tab === 'student') updatePreviews();
+}
+function pickWorldCase(caseName) {
+  selectedCase = caseName;
+  renderChoiceCards();
+  saveDraft();
+  switchTab('student');
+  goStep(1);
+  toast(`已幫你選定「${caseName}」當借鏡案例！`);
+}
+$('btnJumpStudent').addEventListener('click', () => switchTab('world'));
+
+// ==================== 簡報 ====================
+let slideIdx = 0;
+function renderSlide() {
+  const s = SLIDES[slideIdx];
+  $('slideNum').textContent = slideIdx + 1;
+  $('slideTotal').textContent = SLIDES.length;
+  $('slideContent').innerHTML = `<div class="slide-meta">${esc(s.meta)}</div><h2 class="slide-title">${esc(s.title).replace(/\n/g,'<br>')}</h2><div>${s.body}</div>`;
+  $('slideDots').innerHTML = SLIDES.map((_,i)=>`<button class="slide-dot ${i===slideIdx?'active':''}" onclick="setSlide(${i})"></button>`).join('');
+  $('btnSlidePrev').disabled = slideIdx === 0;
+  $('btnSlideNext').disabled = slideIdx === SLIDES.length - 1;
+}
+function setSlide(i) { slideIdx = Math.max(0, Math.min(SLIDES.length - 1, i)); renderSlide(); }
+$('btnSlidePrev').addEventListener('click', () => setSlide(slideIdx - 1));
+$('btnSlideNext').addEventListener('click', () => setSlide(slideIdx + 1));
+document.addEventListener('keydown', e => {
+  if ($('panel-slides').classList.contains('active') && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
+    if (e.key === 'ArrowRight') setSlide(slideIdx + 1);
+    if (e.key === 'ArrowLeft') setSlide(slideIdx - 1);
+  }
+});
+$('btnFullscreen').addEventListener('click', () => {
+  if (!document.fullscreenElement) $('slideStage').requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+
+let timerSec = 40 * 60, timerId = null;
+const fmtTime = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+$('btnTimerToggle').addEventListener('click', () => {
+  if (timerId) { clearInterval(timerId); timerId = null; $('btnTimerToggle').textContent = '繼續'; }
+  else {
+    $('btnTimerToggle').textContent = '暫停';
+    timerId = setInterval(() => {
+      if (timerSec > 0) timerSec--;
+      $('timerDisplay').textContent = fmtTime(timerSec);
+      if (timerSec === 0) { clearInterval(timerId); timerId = null; toast('⏰ 40 分鐘到！'); }
+    }, 1000);
+  }
+});
+$('btnTimerReset').addEventListener('click', () => {
+  clearInterval(timerId); timerId = null; timerSec = 40 * 60;
+  $('timerDisplay').textContent = fmtTime(timerSec); $('btnTimerToggle').textContent = '開始';
+});
+
+// ==================== 學生 3 關互動 ====================
+function goStep(step) {
+  document.querySelectorAll('.step-pane').forEach(p => p.style.display = Number(p.dataset.stepPane) === step ? 'block' : 'none');
+  document.querySelectorAll('.step-pill').forEach(b => {
+    const s = Number(b.dataset.step);
+    b.classList.toggle('active', s === step);
+    b.classList.toggle('done', s < step);
+  });
+  updatePreviews();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.step-pill').forEach(b => b.addEventListener('click', () => goStep(Number(b.dataset.step))));
+
+function renderChoiceCards() {
+  $('localProblemGrid').innerHTML = LOCAL_PROBLEMS.map(p => `
+    <button type="button" class="choice-card ${selectedProblem === p.title ? 'selected' : ''}" data-prob="${esc(p.title)}">
+      <div class="c-top"><span>${p.emoji}</span><span class="choice-check">✓</span></div>
+      <div class="c-title">${esc(p.title)}</div>
+      <div class="c-desc">${esc(p.desc)}</div>
+    </button>`).join('');
+  document.querySelectorAll('[data-prob]').forEach(el => el.addEventListener('click', () => {
+    selectedProblem = el.dataset.prob; renderChoiceCards(); updatePreviews(); saveDraft();
+  }));
+
+  $('caseGrid').innerHTML = INTL_CASES.map(c => `
+    <button type="button" class="choice-card ${selectedCase === c.name ? 'selected' : ''}" data-case="${esc(c.name)}">
+      <div class="c-top"><span>${c.flag} <span class="chip">${esc(c.tag)}</span></span><span class="choice-check">✓</span></div>
+      <div class="c-title">${esc(c.name)}</div>
+      <div class="c-desc">${esc(c.desc)}</div>
+    </button>`).join('');
+  document.querySelectorAll('[data-case]').forEach(el => el.addEventListener('click', () => {
+    selectedCase = el.dataset.case; renderChoiceCards(); updatePreviews(); saveDraft();
+  }));
+}
+
+function renderRecipeChips() {
+  document.querySelectorAll('.chip-row[data-recipe]').forEach(row => {
+    const key = row.dataset.recipe;
+    row.querySelectorAll('.opt-chip').forEach(btn => {
+      btn.classList.toggle('selected', recipe[key] === btn.dataset.val);
+      btn.onclick = () => { recipe[key] = btn.dataset.val; renderRecipeChips(); saveDraft(); };
+    });
+  });
+}
+
+function getSentence() {
+  return `我發現竹塘的${$('sentPlace').value}常常有${selectedProblem}，我想學${selectedCase}的做法：${$('sentAction').value}！`;
+}
+
+function setZh(txt) { $('stuPledgeZh').value = txt; updatePreviews(); saveDraft(); }
+function setEn(txt) { $('stuPledgeEn').value = txt; updatePreviews(); saveDraft(); }
+
+function calcBlockScore(highlight = false) {
+  let s = 0;
+  Object.keys(BLOCK_ANSWERS).forEach(k => {
+    const sel = $(k), ok = sel.value === BLOCK_ANSWERS[k];
+    if (ok) s++;
+    if (highlight) { sel.classList.remove('correct','wrong'); sel.classList.add(ok ? 'correct' : 'wrong'); }
+  });
+  return s;
+}
+$('btnCheckBlocks').addEventListener('click', () => {
+  const s = calcBlockScore(true);
+  $('blockResult').textContent = s === 4 ? '🎉 4 / 4 全對，邏輯超清楚！' : `答對 ${s} / 4 題，紅框處再試試看（或點「看小提示」）。`;
+  saveDraft(); updatePreviews();
+});
+$('btnToggleHint').addEventListener('click', () => $('hintBox').classList.toggle('show'));
+
+function updatePreviews() {
+  $('echoProblem').textContent = selectedProblem;
+  $('echoCase').textContent = selectedCase;
+  const name = $('stuName').value.trim() || '小小護河家';
+  const cls = $('stuClass').value.trim();
+  const team = $('stuTeam').value.trim();
+  $('bpName').textContent = `${cls ? cls + '・' : ''}${name}${team ? '（' + team + '）' : ''}`;
+  $('bpSummary').textContent = `問題：${selectedProblem} ｜ 借鏡：${selectedCase}`;
+  $('bpZh').textContent = `「${$('stuPledgeZh').value.trim() || '點左邊按鈕選一句你的承諾！'}」`;
+  $('bpEn').textContent = `"${$('stuPledgeEn').value.trim() || 'Clean rivers in Taiwan help protect our one global ocean.'}"`;
+  $('bpStats').textContent = `積木 ${calcBlockScore(false)}/4｜模擬最佳 ${simBestScore} 分｜流入大海 ${simLastLeaked} 個`;
+}
+
+function buildRecord() {
+  const findings = [...document.querySelectorAll('.sim-finding:checked')].map(el => el.value);
+  return {
+    id: 'stu_' + Date.now() + '_' + Math.floor(Math.random() * 900 + 100),
+    submittedAt: new Date().toISOString(),
+    className: $('stuClass').value.trim(),
+    seatNo: $('stuSeat').value.trim(),
+    studentName: $('stuName').value.trim(),
+    teamName: $('stuTeam').value.trim(),
+    localProblem: selectedProblem,
+    intlCase: selectedCase,
+    sentence: getSentence(),
+    recipe: { ...recipe },
+    blockScore: calcBlockScore(false),
+    blockTotal: 4,
+    sim: {
+      bestScore: simBestScore,
+      leaked: simLastLeaked,
+      boatSpeed: Number($('rngBoatSpeed').value),
+      dropSpeed: Number($('rngDropSpeed').value),
+      findings
+    },
+    pledgeZh: $('stuPledgeZh').value.trim(),
+    pledgeEn: $('stuPledgeEn').value.trim()
+  };
+}
+
+const DRAFT_IDS = ['stuClass','stuSeat','stuName','stuTeam','sentPlace','sentAction','blk1','blk2','blk3','blk4','rngBoatSpeed','rngDropSpeed','stuPledgeZh','stuPledgeEn'];
+function saveDraft() {
+  const d = { selectedProblem, selectedCase, recipe, simBestScore, simLastLeaked, findings: [...document.querySelectorAll('.sim-finding:checked')].map(e=>e.value) };
+  DRAFT_IDS.forEach(id => d[id] = $(id).value);
+  localStorage.setItem(LS_DRAFT, JSON.stringify(d));
+}
+function loadDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(LS_DRAFT) || 'null');
+    if (!d) return;
+    if (d.selectedProblem) selectedProblem = d.selectedProblem;
+    if (d.selectedCase) selectedCase = d.selectedCase;
+    if (d.recipe) recipe = d.recipe;
+    if (typeof d.simBestScore === 'number') simBestScore = d.simBestScore;
+    if (typeof d.simLastLeaked === 'number') simLastLeaked = d.simLastLeaked;
+    DRAFT_IDS.forEach(id => { if (d[id] != null) $(id).value = d[id]; });
+    (d.findings || []).forEach(v => {
+      document.querySelectorAll('.sim-finding').forEach(el => { if (el.value === v) el.checked = true; });
+    });
+    $('lblBoatSpeed').textContent = $('rngBoatSpeed').value;
+    $('lblDropSpeed').textContent = $('rngDropSpeed').value;
+    $('simBestVal').textContent = simBestScore;
+  } catch {}
+}
+DRAFT_IDS.forEach(id => {
+  $(id).addEventListener('input', () => { saveDraft(); updatePreviews(); });
+  $(id).addEventListener('change', () => { saveDraft(); updatePreviews(); });
+});
+document.querySelectorAll('.sim-finding').forEach(el => el.addEventListener('change', saveDraft));
+
+// ==================== 模擬器 Canvas ====================
+const simCanvas = $('simCanvas'), ctx = simCanvas.getContext('2d');
+let simRunning = false, simTimeLeft = 20, simScore = 0, simLeaked = 0, boatX = 260, bottles = [], simRaf = null, simSecTimer = null;
+const boatW = 74, boatH = 26, keys = { left: false, right: false };
+
+function spawnBottle() {
+  const isWood = Math.random() < 0.22;
+  bottles.push({ x: 28 + Math.random()*(simCanvas.width-56), y: -18 - Math.random()*50, type: isWood?'wood':'bottle', emoji: isWood?'🪵':(Math.random()<0.5?'🧴':'🥤'), mul: 0.85+Math.random()*0.4 });
+}
+function drawSim() {
+  ctx.clearRect(0, 0, simCanvas.width, simCanvas.height);
+  ctx.fillStyle = '#15803d'; ctx.fillRect(0, 0, 18, simCanvas.height); ctx.fillRect(simCanvas.width-18, 0, 18, simCanvas.height);
+  ctx.fillStyle = 'rgba(220,38,38,0.25)'; ctx.fillRect(18, simCanvas.height-26, simCanvas.width-36, 26);
+  ctx.fillStyle = '#fef2f2'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('↓ 流向大海（跨國海廢警戒線）↓', simCanvas.width/2, simCanvas.height-9);
+  ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.roundRect(boatX-boatW/2, simCanvas.height-60, boatW, boatH, 10); ctx.fill();
+  ctx.strokeStyle = '#854d0e'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.font = '20px sans-serif'; ctx.fillText('🚢', boatX, simCanvas.height-40);
+  ctx.font = '24px sans-serif'; bottles.forEach(b => ctx.fillText(b.emoji, b.x, b.y));
+}
+function stepSim() {
+  if (!simRunning) return;
+  const bs = Number($('rngBoatSpeed').value) * 0.65, ds = Number($('rngDropSpeed').value) * 0.62;
+  if (keys.left) boatX -= bs;
+  if (keys.right) boatX += bs;
+  boatX = Math.max(18+boatW/2, Math.min(simCanvas.width-18-boatW/2, boatX));
+  if (Math.random() < 0.045 && bottles.length < 7) spawnBottle();
+  for (let i = bottles.length-1; i >= 0; i--) {
+    const b = bottles[i]; b.y += ds * b.mul;
+    if (b.y >= simCanvas.height-66 && b.y <= simCanvas.height-30 && Math.abs(b.x-boatX) <= boatW/2+12) {
+      simScore = b.type === 'bottle' ? simScore+1 : Math.max(0, simScore-1);
+      bottles.splice(i, 1); $('simScoreVal').textContent = simScore; continue;
+    }
+    if (b.y > simCanvas.height-16) {
+      if (b.type === 'bottle') simLeaked++;
+      bottles.splice(i, 1); $('simLeakVal').textContent = simLeaked;
+    }
+  }
+  drawSim(); simRaf = requestAnimationFrame(stepSim);
+}
+$('btnSimStart').addEventListener('click', () => {
+  clearInterval(simSecTimer); cancelAnimationFrame(simRaf);
+  simRunning = true; simTimeLeft = 20; simScore = 0; simLeaked = 0; bottles = []; spawnBottle(); spawnBottle();
+  $('simScoreVal').textContent = '0'; $('simLeakVal').textContent = '0'; $('simTimerText').textContent = '剩餘 20 秒';
+  $('btnSimStart').textContent = '↻ 再玩一次';
+  simSecTimer = setInterval(() => {
+    simTimeLeft--; $('simTimerText').textContent = `剩餘 ${simTimeLeft} 秒`;
+    if (simTimeLeft <= 0) {
+      simRunning = false; clearInterval(simSecTimer); cancelAnimationFrame(simRaf);
+      if (simScore > simBestScore) simBestScore = simScore;
+      simLastLeaked = simLeaked; $('simBestVal').textContent = simBestScore;
+      saveDraft(); updatePreviews(); toast(`模擬結束！得分 ${simScore}，流入大海 ${simLeaked} 個。`);
+    }
+  }, 1000);
+  stepSim();
+});
+$('rngBoatSpeed').addEventListener('input', e => $('lblBoatSpeed').textContent = e.target.value);
+$('rngDropSpeed').addEventListener('input', e => $('lblDropSpeed').textContent = e.target.value);
+document.addEventListener('keydown', e => { if (e.key==='ArrowLeft') keys.left=true; if (e.key==='ArrowRight') keys.right=true; });
+document.addEventListener('keyup', e => { if (e.key==='ArrowLeft') keys.left=false; if (e.key==='ArrowRight') keys.right=false; });
+$('btnSimLeft').addEventListener('click', () => { boatX = Math.max(55, boatX-30); drawSim(); });
+$('btnSimRight').addEventListener('click', () => { boatX = Math.min(simCanvas.width-55, boatX+30); drawSim(); });
+function moveBoatPtr(cx) {
+  const r = simCanvas.getBoundingClientRect();
+  boatX = Math.max(18+boatW/2, Math.min(simCanvas.width-18-boatW/2, ((cx-r.left)/r.width)*simCanvas.width));
+  if (!simRunning) drawSim();
+}
+simCanvas.addEventListener('pointermove', e => { if (e.buttons===1 || e.pointerType==='touch') moveBoatPtr(e.clientX); });
+simCanvas.addEventListener('pointerdown', e => moveBoatPtr(e.clientX));
+
+// ==================== 提交作品 ====================
+function checkName() {
+  if (!$('stuName').value.trim()) { toast('請先回第 1 關填寫姓名喔！'); goStep(1); $('stuName').focus(); return false; }
+  return true;
+}
+$('btnSubmitCloud').addEventListener('click', async () => {
+  if (!checkName()) return;
+  const rec = buildRecord(); addSubmissions([rec]);
+  const url = getGasUrl();
+  if (!url) {
+    $('submitFeedback').innerHTML = '✅ 已存入本機教師作品牆！若要傳給另一台電腦的老師，請點「<strong>複製作品代碼</strong>」或「<strong>下載 .json</strong>」。';
+    return toast('已加入本機作品牆！');
+  }
+  $('submitFeedback').textContent = '⏳ 傳送中…';
+  try {
+    await fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(rec) });
+    $('submitFeedback').innerHTML = '🎉 <strong>送出成功！</strong>作品已進入老師的 Google 試算表與作品牆！';
+    toast('已送出給老師！');
+  } catch {
+    $('submitFeedback').textContent = '⚠️ 網路失敗，請改用「複製作品代碼」交給老師。';
+  }
+});
+$('btnCopyCode').addEventListener('click', async () => {
+  if (!checkName()) return;
+  const rec = buildRecord(); addSubmissions([rec]);
+  const code = 'RVR1:' + b64Enc(JSON.stringify(rec));
+  try { await navigator.clipboard.writeText(code); $('submitFeedback').innerHTML = '✅ 已複製作品代碼！貼給老師即可。'; toast('代碼已複製！'); }
+  catch { prompt('請手動複製這段代碼：', code); }
+});
+$('btnDownloadJson').addEventListener('click', () => {
+  if (!checkName()) return;
+  const rec = buildRecord(); addSubmissions([rec]);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(rec,null,2)], {type:'application/json'}));
+  a.download = `護河作品_${(rec.className+'_'+rec.seatNo+'_'+rec.studentName).replace(/[^\w\u4e00-\u9fa5\-]/g,'_')}.json`;
+  a.click(); $('submitFeedback').textContent = '✅ 已下載作品檔 .json！'; toast('已下載！');
+});
+$('btnResetDraft').addEventListener('click', () => {
+  if (!confirm('確定清空目前學習單？')) return;
+  localStorage.removeItem(LS_DRAFT); location.reload();
+});
+
+// ==================== 教師後台 ====================
+const getSubs = () => { try { return JSON.parse(localStorage.getItem(LS_SUBMISSIONS)||'[]'); } catch { return []; } };
+const saveSubs = l => { localStorage.setItem(LS_SUBMISSIONS, JSON.stringify(l)); $('navCount').textContent = l.length; };
+function addSubmissions(items) {
+  const list = getSubs(), seen = new Set(list.map(x=>x.id)); let added = 0;
+  items.forEach(it => {
+    if (!it || typeof it !== 'object') return;
+    if (!it.id) it.id = 'imp_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+    if (!seen.has(it.id)) { list.unshift(it); seen.add(it.id); added++; }
+  });
+  saveSubs(list); renderTeacher(); return added;
+}
+
+function renderBar(elId, counts) {
+  const arr = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  if (!arr.length) { $(elId).innerHTML = '<p class="sub" style="margin:0;">尚未有作品</p>'; return; }
+  const max = arr[0][1];
+  $(elId).innerHTML = arr.map(([k,v]) => `
+    <div class="bar-row">
+      <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(k)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(8,Math.round(v/max*100))}%"></div></div>
+      <div style="font-weight:800;text-align:right;color:#0c4a6e;">${v} 人</div>
+    </div>`).join('');
+}
+
+function renderTeacher() {
+  const all = getSubs(); $('navCount').textContent = all.length;
+  const classes = [...new Set(all.map(x=>x.className||'未填班級'))].sort();
+  const prev = $('filterClass').value;
+  $('filterClass').innerHTML = '<option value="ALL">全部班級</option>' + classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if (classes.includes(prev)) $('filterClass').value = prev;
+
+  const sel = $('filterClass').value, q = $('filterSearch').value.trim().toLowerCase();
+  const filtered = all.filter(x => {
+    if (sel !== 'ALL' && (x.className||'未填班級') !== sel) return false;
+    if (q && !`${x.studentName} ${x.localProblem} ${x.intlCase} ${x.sentence} ${x.pledgeZh}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  $('kpiTotal').textContent = all.length;
+  $('kpiAvgBlock').textContent = (all.length ? Math.round(all.reduce((s,x)=>s+((x.blockScore||0)/(x.blockTotal||4)),0)/all.length*100) : 0) + '%';
+  $('kpiAvgSim').textContent = all.length ? Math.round(all.reduce((s,x)=>s+((x.sim?.bestScore)||0),0)/all.length*10)/10 : 0;
+
+  const probCounts = {}, caseCounts = {};
+  all.forEach(x => {
+    const p = x.localProblem || '未填', c = x.intlCase || '未選';
+    probCounts[p] = (probCounts[p]||0)+1; caseCounts[c] = (caseCounts[c]||0)+1;
+  });
+  const topCase = Object.entries(caseCounts).sort((a,b)=>b[1]-a[1])[0];
+  $('kpiTopCase').textContent = topCase ? topCase[0] : '—';
+  renderBar('problemChart', probCounts);
+  renderBar('caseChart', caseCounts);
+
+  if (!filtered.length) {
+    $('workWall').innerHTML = '<div class="sub" style="grid-column:1/-1;text-align:center;padding:24px;">目前沒有作品，可點「🧪 載入 5 筆示範作品」預覽效果。</div>';
+    return;
+  }
+  $('workWall').innerHTML = filtered.map(x => `
+    <div class="work-card" onclick='openDetail(${JSON.stringify(x.id)})'>
+      <div class="work-head">
+        <div>
+          <div class="work-name">${esc(x.studentName||'未填姓名')}</div>
+          <div class="work-meta">${esc(x.className||'')} ${x.seatNo?esc(x.seatNo)+'號':''} ${x.teamName?'・'+esc(x.teamName):''}</div>
+        </div>
+        <span class="chip green">積木 ${x.blockScore??0}/${x.blockTotal??4}</span>
+      </div>
+      <div class="btn-row" style="gap:6px;">
+        <span class="chip">${esc(x.localProblem||'—')}</span>
+        <span class="chip amber">${esc(x.intlCase||'—')}</span>
+      </div>
+      <div class="work-quote">「${esc(x.pledgeZh || x.sentence || '—')}」</div>
+      <div style="font-size:0.8rem;color:#475569;">模擬最佳 <strong>${x.sim?.bestScore??0}</strong> 分 ｜ 流入大海 <strong>${x.sim?.leaked??0}</strong> 個</div>
+    </div>`).join('');
+}
+$('filterClass').addEventListener('change', renderTeacher);
+$('filterSearch').addEventListener('input', renderTeacher);
+
+function openDetail(id) {
+  const x = getSubs().find(i=>i.id===id); if (!x) return;
+  $('dmTitle').textContent = `${x.studentName||'學生'}｜護河行動作品詳情`;
+  $('dmBody').innerHTML = `
+    <div class="badge-preview" style="margin-bottom:14px;">
+      <div class="b-tag">${esc(x.className||'')} ${x.seatNo?esc(x.seatNo)+'號':''}</div>
+      <h3>${esc(x.studentName||'未填姓名')}</h3>
+      <div style="font-size:0.88rem;">${esc(x.localProblem||'')} × ${esc(x.intlCase||'')}</div>
+      <div style="margin-top:8px;font-weight:700;">「${esc(x.pledgeZh||'')}」</div>
+      <div class="b-en">"${esc(x.pledgeEn||'')}"</div>
+    </div>
+    <h3>🗣️ 護河一句話</h3><p>${esc(x.sentence||'—')}</p>
+    <h3>🎮 遊戲配方</h3>
+    <ul>
+      <li><strong>主角：</strong>${esc(x.recipe?.hero||'—')}</li>
+      <li><strong>危機提醒：</strong>${esc(x.recipe?.alert||'—')}</li>
+      <li><strong>過關目標：</strong>${esc(x.recipe?.goal||'—')}</li>
+    </ul>
+    <h3>📊 模擬與積木</h3>
+    <p>積木 <strong>${x.blockScore??0}/${x.blockTotal??4}</strong> ｜ 模擬最佳 <strong>${x.sim?.bestScore??0} 分</strong> ｜ 流入大海 <strong>${x.sim?.leaked??0} 個</strong></p>
+    <p><strong>發現：</strong>${esc((x.sim?.findings||[]).join('、')||'—')}</p>
+  `;
+  $('detailModal').classList.add('show');
+}
+function closeModal(id) { $(id).classList.remove('show'); }
+
+const dz = $('dropZone'), fi = $('fileImportInput');
+dz.addEventListener('click', () => fi.click());
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); importFiles(e.dataTransfer.files); });
+fi.addEventListener('change', e => importFiles(e.target.files));
+async function importFiles(files) {
+  const arr = [];
+  for (const f of files) { try { const p = JSON.parse(await f.text()); Array.isArray(p)?arr.push(...p):arr.push(p); } catch {} }
+  toast(`已匯入 ${addSubmissions(arr)} 筆作品！`); fi.value = '';
+}
+$('btnImportCodes').addEventListener('click', () => {
+  const items = [];
+  $('pasteCodeInput').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).forEach(l => {
+    try { items.push(JSON.parse(l.startsWith('RVR1:')?b64Dec(l.slice(5)):l)); } catch {}
+  });
+  if (!items.length) return toast('找不到有效作品代碼');
+  $('pasteCodeInput').value = ''; toast(`已加入 ${addSubmissions(items)} 筆作品！`);
+});
+$('btnLoadDemo').addEventListener('click', () => {
+  const now = new Date().toISOString();
+  const demo = [
+    {id:'d1',submittedAt:now,className:'五年甲班',seatNo:'3',studentName:'林小宇',teamName:'黑金護河隊',localProblem:'水圳加蓋變陰暗',intlCase:'韓國・清溪川',sentence:'我發現竹塘的八堡圳支線常常有水圳加蓋變陰暗，我想學韓國・清溪川的做法：掀開蓋子讓河流重見陽光！',recipe:{hero:'淨水小船（左右鍵接垃圾）',alert:'海廢危機 +1（流進太平洋）',goal:'淨化分數達 10 分'},blockScore:4,blockTotal:4,sim:{bestScore:12,leaked:1,boatSpeed:14,dropSpeed:4,findings:['調快小船速度更容易守住出海口']},pledgeZh:'我每天自備水壺，少用一次性寶特瓶，守護濁水溪！',pledgeEn:'I say no to plastic bottles to keep our river clean.'},
+    {id:'d2',submittedAt:now,className:'五年甲班',seatNo:'8',studentName:'陳宥希',teamName:'八堡水精靈',localProblem:'寶特瓶與塑膠垃圾',intlCase:'日本・源兵衛川',sentence:'我發現竹塘的學校旁排水溝常常有寶特瓶與塑膠垃圾，我想學日本・源兵衛川的做法：號召大家定期清理水圳垃圾！',recipe:{hero:'AI 分類夾（滑鼠點擊分類）',alert:'愛心生命 -1',goal:'20 秒內海廢 ≤ 2 個'},blockScore:4,blockTotal:4,sim:{bestScore:10,leaked:2,boatSpeed:12,dropSpeed:5,findings:['水流變快時要提早預判位置']},pledgeZh:'垃圾不落地，不讓家鄉塑膠流到太平洋傷害海龜。',pledgeEn:'Small actions at school can change the world.'},
+    {id:'d3',submittedAt:now,className:'五年甲班',seatNo:'15',studentName:'黃柏鈞',teamName:'濁水守護者',localProblem:'寶特瓶與塑膠垃圾',intlCase:'太平洋垃圾帶',sentence:'我發現竹塘的濁水溪河畔常常有寶特瓶與塑膠垃圾，我想學太平洋垃圾帶的做法：在出海口前攔截塑膠不進大海！',recipe:{hero:'淨水小船（左右鍵接垃圾）',alert:'海廢危機 +1（流進太平洋）',goal:'20 秒內海廢 ≤ 2 個'},blockScore:3,blockTotal:4,sim:{bestScore:15,leaked:0,boatSpeed:18,dropSpeed:4,findings:['調快小船速度更容易守住出海口','漂流木是自然物，接到會扣分']},pledgeZh:'垃圾不落地，不讓家鄉塑膠流到太平洋傷害海龜。',pledgeEn:'Clean rivers in Taiwan help protect our one global ocean.'},
+    {id:'d4',submittedAt:now,className:'五年乙班',seatNo:'6',studentName:'張心彤',teamName:'米鄉清流組',localProblem:'豪雨漂流木與沖刷',intlCase:'荷蘭・生態護岸',sentence:'我發現竹塘的濁水溪河畔常常有豪雨漂流木與沖刷，我想學荷蘭・生態護岸的做法：打造讓魚蝦能休息的生態護岸！',recipe:{hero:'生態閘門（開關攔截塑膠）',alert:'跳出海龜求救警告',goal:'復育 5 種原生魚鳥'},blockScore:4,blockTotal:4,sim:{bestScore:9,leaked:2,boatSpeed:11,dropSpeed:5,findings:['漂流木是自然物，接到會扣分']},pledgeZh:'我會把八堡圳的故事分享給同學和外國朋友！',pledgeEn:'Clean rivers in Taiwan help protect our one global ocean.'},
+    {id:'d5',submittedAt:now,className:'五年乙班',seatNo:'21',studentName:'王晨安',teamName:'清澈小隊',localProblem:'寶特瓶與塑膠垃圾',intlCase:'太平洋垃圾帶',sentence:'我發現竹塘的學校旁排水溝常常有寶特瓶與塑膠垃圾，我想學太平洋垃圾帶的做法：在出海口前攔截塑膠不進大海！',recipe:{hero:'淨水小船（左右鍵接垃圾）',alert:'海廢危機 +1（流進太平洋）',goal:'淨化分數達 10 分'},blockScore:4,blockTotal:4,sim:{bestScore:11,leaked:1,boatSpeed:15,dropSpeed:6,findings:['水流變快時要提早預判位置']},pledgeZh:'我每天自備水壺，少用一次性寶特瓶，守護濁水溪！',pledgeEn:'I say no to plastic bottles to keep our river clean.'}
+  ];
+  const n = addSubmissions(demo); toast(n ? `已載入 ${n} 筆示範作品！` : '示範作品已存在');
+});
+$('btnClearTeacher').addEventListener('click', () => {
+  if (!confirm('確定清空本機作品牆？')) return;
+  saveSubs([]); renderTeacher(); toast('已清空');
+});
+$('btnExportCsv').addEventListener('click', () => {
+  const list = getSubs(); if (!list.length) return toast('沒有作品可匯出');
+  const h = ['提交時間','班級','座號','姓名','小隊','在地問題','國際案例','一句話總結','主角','危機提醒','過關條件','積木得分','模擬最佳','流入大海','模擬發現','中文承諾','英文承諾'];
+  const q = v => `"${String(v==null?'':v).replace(/"/g,'""')}"`;
+  const rows = [h.map(q).join(',')];
+  list.forEach(x => rows.push([x.submittedAt,x.className,x.seatNo,x.studentName,x.teamName,x.localProblem,x.intlCase,x.sentence,x.recipe?.hero,x.recipe?.alert,x.recipe?.goal,`${x.blockScore??0}/${x.blockTotal??4}`,x.sim?.bestScore??0,x.sim?.leaked??0,(x.sim?.findings||[]).join(';'),x.pledgeZh,x.pledgeEn].map(q).join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')], {type:'text/csv;charset=utf-8;'}));
+  a.download = `護河行動國際教育_全班作品_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click(); toast('已匯出 CSV！');
+});
+
+$('btnOpenCloudModal').addEventListener('click', () => {
+  $('gasUrlInput').value = getGasUrl(); $('gasCodePreview').textContent = GAS_SCRIPT_SNIPPET;
+  $('gasMsg').textContent = ''; $('cloudModal').classList.add('show');
+});
+$('btnCopyGasCode').addEventListener('click', async () => { try { await navigator.clipboard.writeText(GAS_SCRIPT_SNIPPET); toast('已複製程式碼！'); } catch { toast('請手動複製'); } });
+$('btnSaveGas').addEventListener('click', async () => {
+  const u = $('gasUrlInput').value.trim();
+  if (!u.startsWith('https://script.google.com/')) { $('gasMsg').style.color='#dc2626'; $('gasMsg').textContent='請貼入正確的 Apps Script /exec 網址'; return; }
+  localStorage.setItem(LS_GAS_URL, u); updateCloudBadges(); await syncFromCloud();
+});
+$('btnClearGas').addEventListener('click', () => { localStorage.removeItem(LS_GAS_URL); $('gasUrlInput').value=''; updateCloudBadges(); toast('已解除串接'); });
+$('btnCopyShareUrl').addEventListener('click', async () => {
+  const u = getGasUrl(); if (!u) return toast('請先儲存雲端網址');
+  const share = `${location.href.split('?')[0]}?gas=${encodeURIComponent(u)}`;
+  try { await navigator.clipboard.writeText(share); toast('已複製學生專屬網址！'); } catch { prompt('請複製網址：', share); }
+});
+async function syncFromCloud() {
+  const u = getGasUrl(); if (!u) return toast('尚未設定雲端網址');
+  try {
+    const d = await (await fetch(u)).json();
+    if (d && Array.isArray(d.items)) {
+      const n = addSubmissions(d.items);
+      $('gasMsg').style.color='#059669'; $('gasMsg').textContent=`✅ 讀取 ${d.items.length} 筆，新增 ${n} 筆！`;
+      toast(`同步完成（新增 ${n} 筆）`);
+    }
+  } catch { $('gasMsg').style.color='#dc2626'; $('gasMsg').textContent='⚠️ 讀取失敗，請確認部署權限為「所有人」。'; }
+}
+$('btnSyncCloud').addEventListener('click', syncFromCloud);
+
+// ==================== 初始化 ====================
+renderSlide();
+loadDraft();
+renderChoiceCards();
+renderRecipeChips();
+updatePreviews();
+drawSim();
+updateCloudBadges();
+saveSubs(getSubs());
+</script>
+</body>
+</html>
